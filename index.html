@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b49">
+  <title>Σύστημα Διακίνησης Κουβαδοχαπιών</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark" aria-hidden="true">Κ</div>
+    <div>
+      <h1>Σύστημα Διακίνησης Κουβαδοχαπιών</h1>
+      <p>ΣΥΣΤΗΜΑ ΔΙΑΧΕΙΡΙΣΗΣ ΠΑΡΑΓΓΕΛΙΩΝ</p>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel form-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ΝΕΑ ΚΑΤΑΧΩΡΙΣΗ</p>
+          <h2>Στοιχεία παραγγελίας</h2>
+        </div>
+        <span class="status-pill">Χωρίς αποθήκευση</span>
+      </div>
+
+      <form id="orderForm">
+        <div class="form-grid">
+          <label>
+            <span>Αποστολέας</span>
+            <input id="sender" name="sender" autocomplete="off" required>
+          </label>
+          <label>
+            <span>Παραλήπτης</span>
+            <input id="receiver" name="receiver" autocomplete="off" required>
+          </label>
+          <label>
+            <span>Ημερομηνία</span>
+            <input id="date" name="date" type="date" required>
+          </label>
+          <label>
+            <span>Ποσότητα κουβαδοχαπιών</span>
+            <input id="amount" name="amount" type="number" min="1" step="1" required>
+          </label>
+          <label>
+            <span>Κόστος (€)</span>
+            <input id="cost" name="cost" inputmode="decimal" placeholder="π.χ. 25,50" required>
+          </label>
+          <label>
+            <span>Τηλέφωνο παραλήπτη</span>
+            <input id="phone" name="phone" type="tel" autocomplete="off" required>
+          </label>
+          <label class="full">
+            <span>Email παραλήπτη</span>
+            <input id="email" name="email" type="email" autocomplete="off" required>
+          </label>
+        </div>
+
+        <div class="privacy-note">
+          <span class="lock" aria-hidden="true">●</span>
+          Τα στοιχεία χρησιμοποιούνται μόνο για τη δημιουργία του παραστατικού.
+          Δεν αποθηκεύονται από την εφαρμογή.
+        </div>
+
+        <button class="primary-button" type="submit">
+          Δημιουργία παραστατικού
+          <span aria-hidden="true">→</span>
+        </button>
+      </form>
+    </section>
+
+    <section class="panel preview-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">ΠΡΟΕΠΙΣΚΟΠΗΣΗ</p>
+          <h2>Παραστατικό A4</h2>
+        </div>
+        <span class="format-tag">300 DPI</span>
+      </div>
+
+      <div class="preview-wrap">
+        <canvas id="invoiceCanvas" width="2480" height="3508"
+                aria-label="Προεπισκόπηση παραστατικού"></canvas>
+      </div>
+
+      <div class="export-area">
+        <p id="exportStatus" class="export-status" aria-live="polite">
+          Συμπληρώστε τα στοιχεία και πατήστε «Δημιουργία παραστατικού».
+        </p>
+        <div class="export-buttons">
+          <button id="pdfButton" class="export-button pdf" type="button" disabled>
+            <span>PDF</span> Εξαγωγή PDF
+          </button>
+          <button id="pngButton" class="export-button" type="button" disabled>
+            <span>PNG</span> Εξαγωγή PNG
+          </button>
+          <button id="jpgButton" class="export-button" type="button" disabled>
+            <span>JPG</span> Εξαγωγή JPEG
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Τα παραστατικά δημιουργούνται τοπικά στον browser. Η εφαρμογή δεν διαθέτει βάση δεδομένων.
+  </footer>
+</body>
+</html>
